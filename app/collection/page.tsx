@@ -87,11 +87,11 @@ export default async function CollectionPage({
           ))}
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, paddingBottom: 6 }}>
-          <Link href={qs({ department: "all" })} className={department === "all" ? "chip chip--cobalt" : "chip"}>
+          <Link href={qs({ department: "all" })} className={department === "all" ? "chip chip--ink" : "chip"}>
             Every department
           </Link>
           {facets.departments.map((dep) => (
-            <Link key={dep} href={qs({ department: dep })} className={department === dep ? "chip chip--cobalt" : "chip"}>
+            <Link key={dep} href={qs({ department: dep })} className={department === dep ? "chip chip--ink" : "chip"}>
               {dep}
             </Link>
           ))}
@@ -129,6 +129,11 @@ export default async function CollectionPage({
               </Rise>
             ))}
           </div>
+          {list.length > 1 && (
+            <p className="railnote">
+              Swipe the shelf · {list.length} objects, {list.length - 1} more this way
+            </p>
+          )}
         </section>
       ))}
     </div>

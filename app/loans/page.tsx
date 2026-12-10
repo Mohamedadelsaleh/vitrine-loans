@@ -53,7 +53,7 @@ export default async function LoansPage({
     <div className="wrap">
       <section className="section" style={{ paddingTop: "clamp(24px,4vw,44px)" }}>
         <Rise>
-          <div style={{ display: "grid", gridTemplateColumns: "1.1fr .9fr", gap: "clamp(20px,4vw,60px)", alignItems: "end" }}>
+          <div className="lede">
             <div>
               <span className="label">The register</span>
               <h1 className="title" style={{ marginTop: 12 }}>
@@ -83,7 +83,7 @@ export default async function LoansPage({
             <span className="label">Object · institution</span>
             <div className="scale__months">
               {months.map((m) => (
-                <span key={m.at}>{m.label}</span>
+                <span key={m.at} style={{ left: `${pos(m.at)}%` }}>{m.label}</span>
               ))}
             </div>
           </div>

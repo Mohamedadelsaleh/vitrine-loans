@@ -29,7 +29,7 @@ export default async function ExhibitionsPage() {
     <div className="wrap">
       <section className="section" style={{ paddingTop: "clamp(24px,4vw,44px)" }}>
         <Rise>
-          <div style={{ display: "grid", gridTemplateColumns: "1.1fr .9fr", gap: "clamp(20px,4vw,60px)", alignItems: "end" }}>
+          <div className="lede">
             <div>
               <span className="label">Exhibitions</span>
               <h1 className="title" style={{ marginTop: 12 }}>
@@ -95,7 +95,7 @@ export default async function ExhibitionsPage() {
             const end = new Date(r.exhibition.closesAt).getTime();
             const state = end < now ? "Closed" : start > now ? "Opens" : "Open";
             return (
-              <div key={r.exhibition.id} style={{ display: "grid", gridTemplateColumns: "1fr auto auto", gap: 16, alignItems: "baseline", padding: "12px 0", borderBottom: "1px solid var(--line)" }}>
+              <div key={r.exhibition.id} className="exrow">
                 <span className="small">
                   <b style={{ fontWeight: 600, color: "var(--ink)" }}>{r.exhibition.title}</b> · {r.exhibition.venue}
                 </span>

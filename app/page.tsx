@@ -131,7 +131,7 @@ export default async function DeskPage() {
             {d.attention.pending.length === 0 && <p className="small" style={{ paddingTop: 12 }}>The desk is clear.</p>}
             {d.attention.pending.map((l, i) => (
               <Rise key={l.id} delay={i * 0.04}>
-                <Link href={`/loans/${l.id}`} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 190px 150px auto", gap: 20, alignItems: "baseline", padding: "15px 0", borderBottom: "1px solid var(--line)" }}>
+                <Link href={`/loans/${l.id}`} className="drow">
                   <span className="mid">{l.objectTitle}</span>
                   <span className="small">{l.partnerName}</span>
                   <span className="small mono">{win(l.opensAt, l.closesAt)}</span>

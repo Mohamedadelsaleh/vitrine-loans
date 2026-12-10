@@ -12,7 +12,7 @@ export default async function PartnersPage() {
     <div className="wrap">
       <section className="section" style={{ paddingTop: "clamp(24px,4vw,44px)" }}>
         <Rise>
-          <div style={{ display: "grid", gridTemplateColumns: "1.1fr .9fr", gap: "clamp(20px,4vw,60px)", alignItems: "end" }}>
+          <div className="lede">
             <div>
               <span className="label">Institutions</span>
               <h1 className="title" style={{ marginTop: 12 }}>

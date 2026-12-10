@@ -96,7 +96,7 @@ button{font:inherit;color:inherit}
 .btn--flag{background:transparent;color:var(--ochre);border-color:var(--ochre)}
 .btn--sm{padding:8px 12px;font-size:9px}
 
-.figures{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line)}
+.figures{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-bottom:1px solid var(--line)}
 .figure-cell{padding:26px 22px 30px 0;border-right:1px solid var(--line)}
 .figure-cell:last-child{border-right:0}
 .figure-cell .label{display:block;margin-bottom:12px}

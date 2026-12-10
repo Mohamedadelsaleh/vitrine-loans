@@ -63,7 +63,12 @@ export default async function DeskPage() {
           <div className="figure-cell">
             <span className="label">Overdue</span>
             <Count value={d.counts.overdue} />
-            <p>{d.counts.conservation} more in conservation</p>
+            <p>Past their return date</p>
+          </div>
+          <div className="figure-cell">
+            <span className="label">In conservation</span>
+            <Count value={d.counts.conservation} />
+            <p>Out of the loan programme</p>
           </div>
         </div>
 

@@ -59,6 +59,7 @@ button{font:inherit;color:inherit}
 .mega{font-family:var(--display);font-weight:400;font-size:clamp(58px,12.5vw,158px);line-height:.84;letter-spacing:-.028em}
 .title{font-family:var(--display);font-weight:400;font-size:clamp(32px,5.2vw,62px);line-height:.96;letter-spacing:-.02em}
 .mid{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,30px);line-height:1.1}
+.count{font-family:var(--text);font-weight:600;font-size:clamp(19px,1.9vw,25px);line-height:1.1;font-variant-numeric:tabular-nums;min-width:46px;display:inline-block}
 .figure{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.6vw,58px);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
 .label{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
 .label--ink{color:var(--ink)}

@@ -78,7 +78,7 @@ const LOAN_LOOKUP = [
 ];
 
 export interface DeskData {
-  counts: { objects: number; onLoan: number; requested: number; overdue: number; conservation: number; onDisplay: number };
+  counts: { objects: number; away: number; requested: number; overdue: number; conservation: number; onDisplay: number };
   objectStatus: { status: ObjectStatus; n: number }[];
   loanStatus: { status: LoanStatus; n: number }[];
   dispatches: Loan[];
@@ -136,20 +136,20 @@ export async function getDesk(): Promise<DeskData> {
     .slice(0, 5);
 
   const statusMap = new Map(objectStatus.map((s) => [s._id as string, s.n as number]));
+  const AWAY: ObjectStatus[] = ["on_loan", "in_transit"];
   const loanMap = new Map(loanStatus.map((s) => [s._id as string, s.n as number]));
 
   return {
     counts: {
       objects,
-      onLoan: (statusMap.get("on_loan") ?? 0) + (statusMap.get("in_transit") ?? 0),
+      away: AWAY.reduce((n, st) => n + (statusMap.get(st) ?? 0), 0),
       requested: loanMap.get("requested") ?? 0,
       overdue: overdue.length,
       conservation: statusMap.get("conservation") ?? 0,
       onDisplay: statusMap.get("on_display") ?? 0,
     },
     objectStatus: (["on_display", "in_store", "committed", "in_transit", "on_loan", "conservation"] as ObjectStatus[])
-      .map((status) => ({ status, n: statusMap.get(status) ?? 0 }))
-      .filter((s) => s.n > 0),
+      .map((status) => ({ status, n: statusMap.get(status) ?? 0 })),
     loanStatus: (["requested", "approved", "in_transit", "on_view", "returned", "declined"] as LoanStatus[])
       .map((status) => ({ status, n: loanMap.get(status) ?? 0 }))
       .filter((s) => s.n > 0),

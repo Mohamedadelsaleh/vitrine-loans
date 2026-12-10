@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export default async function DeskPage() {
   const d = await getDesk();
-  const out = d.counts.onLoan;
+  const out = d.counts.away;
   const total = d.counts.objects || 1;
 
   return (
@@ -154,11 +154,11 @@ export default async function DeskPage() {
                 <span className="label label--ink">Where the collection is</span>
               </div>
               <div className="stack" style={{ marginTop: 18, gap: 0 }}>
-                {d.objectStatus.map((s, i) => (
+                {d.objectStatus.filter((s) => s.n > 0).map((s, i) => (
                   <Rise key={s.status} delay={i * 0.03}>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 12, padding: "12px 0", borderBottom: "1px solid var(--line)", alignItems: "baseline" }}>
                       <span style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-                        <span className="mid" style={{ minWidth: 46 }}>{s.n}</span>
+                        <span className="count">{s.n}</span>
                         <span className="small">{OBJECT_STATUS_LABEL[s.status]}</span>
                       </span>
                       <Chip tone={objectTone(s.status)}>{Math.round((s.n / total) * 100)}%</Chip>

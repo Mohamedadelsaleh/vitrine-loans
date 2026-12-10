@@ -80,7 +80,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- cover (desk) ---------- */
 .cover{position:relative;background:var(--teal);color:var(--bone);overflow:hidden}
-.cover__in{position:relative;padding:clamp(26px,4vw,44px) 0 clamp(30px,5vw,56px)}
+.cover__in{position:relative;padding-top:clamp(26px,4vw,44px);padding-bottom:clamp(30px,5vw,56px)}
 .cover__top{display:flex;justify-content:space-between;gap:18px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;opacity:.78;padding-bottom:clamp(28px,7vw,64px)}
 .cover__title{max-width:15ch}
 .cover__title em{font-style:italic;opacity:.9}
@@ -245,6 +245,9 @@ button{font:inherit;color:inherit}
 }
 @media (max-width:600px){
   body{font-size:15px}
+  .cover__top{flex-direction:column;align-items:flex-start;gap:4px}
+  .mega{font-size:clamp(42px,11.6vw,60px);letter-spacing:-.02em}
+  .cover__title{max-width:20ch}
   .figures{grid-template-columns:1fr}
   .figure-cell{border-right:0}
   .spec{flex-basis:74vw}

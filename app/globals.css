@@ -19,7 +19,7 @@
   /* type */
   --text:#101820;
   --muted-strong:#3c4854;
-  --muted:#56636f;
+  --muted:#525f6b;
   /* accent */
   --accent:#1d3fd0;
   --accent-2:#3e5fe0;
@@ -33,7 +33,7 @@
   --st-approved:#0b6b4f;
   --st-transit:#1d3fd0;
   --st-overdue:#a4262c;
-  --st-returned:#56636f;
+  --st-returned:#4f5c68;
   --st-onview:#0b6b4f;
 
   /* legacy aliases so page markup keeps working */
@@ -48,6 +48,8 @@
   --sage:var(--surface-2);
   --line:var(--rule);
 
+  --display-weight:600;
+  --display-track:-.028em;
   --display:var(--font-display),"Rockwell","Georgia",serif;
   --text-face:var(--font-text),"Helvetica Neue",Arial,sans-serif;
   --gut:clamp(18px,4vw,44px);
@@ -55,29 +57,37 @@
 }
 html[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0b0f14;
-  --surface:#141a21;
-  --surface-2:#1c242d;
-  --plate-bg:#1c242d;
-  --plate-ink:#e6ecf1;
-  --plate-accent:#8fa8ff;
-  --plate-amber:#e3a44a;
-  --plate-sand:#3a4753;
-  --text:#e6ecf1;
-  --muted-strong:#c2ccd6;
-  --muted:#9aa7b4;
-  --accent:#8fa8ff;
-  --accent-2:#6f8dff;
-  --accent-partner:#0b0f14;
-  --accent-wash:#1b2440;
-  --rule:#2b3540;
-  --rule-strong:#e6ecf1;
-  --st-requested:#e3a44a;
-  --st-approved:#58c79a;
-  --st-transit:#8fa8ff;
-  --st-overdue:#ff8a80;
-  --st-returned:#9aa7b4;
-  --st-onview:#58c79a;
+  /* A dark room with the lights on the objects: a blue-green ground, a raised
+     surface for anything that sits on the page, and a plate level above both.
+     The three steps are ~3x and ~2x apart in luminance, so they read at a glance. */
+  --bg:#071118;
+  --surface:#122430;
+  --surface-2:#1f3846;
+  --plate-bg:#25424f;
+  --plate-ink:#e4edf4;
+  --plate-accent:#9db2ff;
+  --plate-amber:#e8ab52;
+  --plate-sand:#415667;
+  --text:#e9eff5;
+  --muted-strong:#cbd7e2;
+  --muted:#a9b8c6;
+  --accent:#9db2ff;
+  --accent-2:#7f97ff;
+  --accent-partner:#071118;
+  --accent-wash:#16283a;
+  /* rules are the architecture here, so they are lifted until they hold */
+  --rule:#415667;
+  --rule-strong:#e9eff5;
+  --st-requested:#e8ab52;
+  --st-approved:#63d3a4;
+  --st-transit:#9db2ff;
+  --st-overdue:#ff9186;
+  --st-returned:#a9b8c6;
+  --st-onview:#63d3a4;
+  /* light type on a dark ground optically gains weight: the display face drops
+     a step and opens its tracking, which also keeps the toggle from reflowing */
+  --display-weight:500;
+  --display-track:-.016em;
 }
 
 *{box-sizing:border-box}
@@ -114,7 +124,7 @@ button{font:inherit;color:inherit}
 .sheetnav__list{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
 .sheetnav__item{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:20px;padding:15px var(--gut);border-bottom:1px solid color-mix(in srgb,var(--accent-partner) 18%,transparent)}
 .sheetnav__item:first-child{border-top:1px solid color-mix(in srgb,var(--accent-partner) 18%,transparent)}
-.sheetnav__item b{font-family:var(--display);font-weight:600;font-size:clamp(26px,5.4vw,46px);line-height:1;letter-spacing:-.02em}
+.sheetnav__item b{font-family:var(--display);font-weight:var(--display-weight);font-size:clamp(26px,5.4vw,46px);line-height:1;letter-spacing:var(--display-track)}
 .sheetnav__item small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;opacity:.7;text-align:right;max-width:38ch;line-height:1.5}
 .sheetnav__item[data-active="true"] b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .sheetnav__item[data-active="true"] small{opacity:1}
@@ -125,11 +135,11 @@ button{font:inherit;color:inherit}
    rectangular skeleton). Text = Public Sans (neutral, tabular).
    Display numerals only from 30px up; every smaller figure is set in
    the text face with tabular figures. */
-.mega{font-family:var(--display);font-weight:600;font-size:clamp(40px,9.2vw,102px);line-height:.92;letter-spacing:-.028em}
-.title{font-family:var(--display);font-weight:600;font-size:clamp(28px,4.2vw,50px);line-height:1;letter-spacing:-.022em}
+.mega{font-family:var(--display);font-weight:var(--display-weight);font-size:clamp(40px,9.2vw,102px);line-height:.92;letter-spacing:var(--display-track)}
+.title{font-family:var(--display);font-weight:var(--display-weight);font-size:clamp(28px,4.2vw,50px);line-height:1;letter-spacing:var(--display-track)}
 .mid{font-family:var(--display);font-weight:500;font-size:clamp(19px,1.9vw,26px);line-height:1.2;letter-spacing:-.01em}
 .count{font-family:var(--text-face);font-weight:600;font-size:clamp(19px,1.9vw,25px);line-height:1.1;font-variant-numeric:tabular-nums;min-width:46px;display:inline-block}
-.figure{font-family:var(--display);font-weight:600;font-size:clamp(30px,3.4vw,44px);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.figure{font-family:var(--display);font-weight:var(--display-weight);font-size:clamp(30px,3.4vw,44px);line-height:1;letter-spacing:var(--display-track);font-variant-numeric:lining-nums tabular-nums}
 .label{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .label--ink{color:var(--text)}
 .body{font-size:15.5px;line-height:1.66;color:var(--muted-strong);max-width:56ch}
@@ -181,7 +191,7 @@ button{font:inherit;color:inherit}
 /* ---------- shelves (catalogue) ---------- */
 .shelfblock{padding:clamp(20px,3vw,34px) 0;border-top:1px solid var(--rule)}
 .shelfhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
-.shelfhead h3{font-family:var(--display);font-size:clamp(21px,2.4vw,30px);font-weight:600;letter-spacing:-.015em}
+.shelfhead h3{font-family:var(--display);font-size:clamp(21px,2.4vw,30px);font-weight:var(--display-weight);letter-spacing:var(--display-track)}
 .rail{display:flex;gap:clamp(14px,1.8vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
 .rail::-webkit-scrollbar{height:4px}
 .rail::-webkit-scrollbar-thumb{background:var(--rule)}
@@ -189,10 +199,15 @@ button{font:inherit;color:inherit}
 .spec__plate{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--plate-bg);outline:1px solid var(--rule)}
 .spec__plate svg{width:100%;height:100%;display:block;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
 .spec:hover .spec__plate svg{transform:scale(1.04)}
-.spec__tag{position:absolute;top:8px;left:8px;background:var(--bg);padding:3px 7px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--text)}
+.spec__tag{position:absolute;top:8px;left:8px;background:var(--surface);border:1px solid var(--rule);padding:2px 6px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--muted-strong)}
 .spec__name{font-family:var(--display);font-size:16px;line-height:1.22;font-weight:500}
 .spec__meta{font-size:11px;color:var(--muted);line-height:1.4}
 .spec__val{font-size:12px;color:var(--muted-strong)}
+
+.railnote{display:none}
+@media (max-width:600px){
+  .railnote{display:block;margin-top:10px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+}
 
 /* ---------- lanes (loans) ---------- */
 .scale{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:end;border-bottom:1px solid var(--rule-strong);padding-bottom:8px}
@@ -211,6 +226,16 @@ button{font:inherit;color:inherit}
 .bar[data-s="on_view"]{background:var(--st-onview);color:var(--bg)}
 .bar[data-s="declined"],.bar[data-s="cancelled"]{background:transparent;border:1px dashed var(--muted);color:var(--muted)}
 .lane__note{font-size:10px;color:var(--muted)}
+
+/* ---------- loan record ----------
+   Two columns on a desk screen, one column on a phone: the header takes the
+   full width, the trail becomes a full-width list, and the loan table keeps
+   label and value on one line each. */
+.record{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(22px,4vw,56px);align-items:start;margin-top:22px}
+.record__head{display:flex;gap:18px;align-items:flex-start}
+.record__head .spec__plate{flex:0 0 clamp(150px,16vw,220px)}
+.loandl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 16px;margin-top:10px}
+.loandl dd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ---------- sheet (object) ---------- */
 .sheet{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,64px);align-items:start}
@@ -233,7 +258,7 @@ button{font:inherit;color:inherit}
 .ribbon__track{position:relative;height:22px;background:linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/calc(100%/12) 100% no-repeat}
 .ribbon__bar{position:absolute;top:4px;height:14px;background:var(--accent)}
 .ribbon__bar[data-state="past"]{background:var(--rule)}
-.ribbon__bar[data-state="future"]{background:var(--st-requested)}
+.ribbon__bar[data-state="future"]{background:transparent;box-shadow:inset 0 0 0 1px var(--muted)}
 
 /* ---------- directory (partners) ---------- */
 .directory{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,4vw,64px)}
@@ -241,7 +266,7 @@ button{font:inherit;color:inherit}
 .dir__name{display:block;font-family:var(--display);font-size:clamp(17px,1.9vw,22px);line-height:1.18;font-weight:600}
 .dir__where{display:block;font-size:11px;color:var(--muted);letter-spacing:.04em;margin-top:4px}
 .dir__counts{text-align:right;font-size:11px;color:var(--muted-strong);line-height:1.6}
-.dir__counts b{font-family:var(--display);font-size:20px;font-weight:600;display:block}
+.dir__counts b{font-family:var(--display);font-size:20px;font-weight:var(--display-weight);display:block}
 
 /* ---------- coupon (request) ---------- */
 .coupon{max-width:640px;margin:0 auto;border-top:2px solid var(--rule-strong);padding-top:20px}
@@ -257,15 +282,18 @@ button{font:inherit;color:inherit}
 /* ---------- chips ---------- */
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:2px;padding:3px 8px;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted-strong);white-space:nowrap;background:var(--surface)}
 .chip--ink{border-color:var(--rule-strong);color:var(--text)}
-.chip--cobalt{background:var(--accent);border-color:var(--accent);color:var(--accent-partner)}
-.chip--flag{border-color:var(--st-requested);color:var(--st-requested);background:transparent}
-.chip--ok{border-color:var(--st-approved);color:var(--st-approved);background:transparent}
+.chip--requested{border-color:var(--st-requested);color:var(--st-requested)}
+.chip--approved{border-color:var(--st-approved);color:var(--st-approved)}
+.chip--transit{border-color:var(--st-transit);color:var(--st-transit)}
+.chip--onview{border-color:var(--st-onview);color:var(--st-onview)}
+.chip--overdue{border-color:var(--st-overdue);color:var(--st-overdue)}
+.chip--returned{border-color:var(--rule-strong);color:var(--muted)}
 
 /* ---------- pager + footer ---------- */
 .pager{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:2px solid var(--rule-strong);margin-top:clamp(40px,7vw,90px);padding:22px 0 40px}
 .pager__next{display:flex;flex-direction:column;gap:2px}
 .pager__next span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.pager__next b{font-family:var(--display);font-size:clamp(20px,2.6vw,30px);font-weight:600;letter-spacing:-.015em}
+.pager__next b{font-family:var(--display);font-size:clamp(20px,2.6vw,30px);font-weight:var(--display-weight);letter-spacing:var(--display-track)}
 .pager__back{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .foot{border-top:1px solid var(--rule);padding:22px 0 46px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
@@ -316,7 +344,16 @@ button{font:inherit;color:inherit}
   .track{height:26px}
   .bar{font-size:8.5px}
 }
+@media (max-width:1000px){
+  .record{grid-template-columns:1fr;gap:26px}
+}
 @media (max-width:600px){
+  .record__head{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px}
+  .loandl{grid-template-columns:88px minmax(0,1fr);gap:8px 12px}
+  .loandl dd{font-size:12px}
+  .ladder__step{grid-template-columns:18px minmax(0,1fr);gap:2px 10px}
+  .ladder__step>:nth-child(2){grid-column:2;grid-row:1}
+  .ladder__step>:nth-child(3){grid-column:2;grid-row:2;text-align:left;opacity:.7}
   body{font-size:15px}
   .strip__in{height:56px}
   .mark__where{display:none}
@@ -326,7 +363,11 @@ button{font:inherit;color:inherit}
   .cover__title{max-width:20ch;font-size:clamp(34px,10.4vw,48px)}
   .figure-cell{padding:14px 0 13px;gap:4px 16px}
   .figure-cell .figure{font-size:clamp(28px,8vw,34px)}
-  .spec{flex-basis:74vw}
+  /* the shelf is a deliberate horizontal rail on a phone: a consistent peek of
+     the next plate, a fade that says there is more, and a line that says how
+     to get to it. It is not a grid that overflowed. */
+  .spec{flex-basis:calc(100vw - 108px)}
+  .rail{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent)}
   .sheetnav__item b{font-size:clamp(24px,7.4vw,34px)}
   .sheetnav__item small{display:none}
   .pager{flex-direction:column;align-items:flex-start;gap:10px}
@@ -345,6 +386,14 @@ button{font:inherit;color:inherit}
 .themeswitch__opt[data-on="true"],.themeswitch__opt[data-on="true"]:hover{color:var(--bg)}
 .themeswitch__opt:hover{color:var(--text)}
 .themeswitch__opt:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* dark: the strip and the plates are raised surfaces, lit slightly from above */
+html[data-theme="dark"] .strip{background:color-mix(in srgb,var(--surface) 94%,transparent);border-bottom-color:var(--rule)}
+html[data-theme="dark"] .spec__plate,html[data-theme="dark"] .sheet__plate{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.5),0 0 0 1px var(--rule)}
+html[data-theme="dark"] .figures{background:var(--surface);border:1px solid var(--rule);padding:0 clamp(14px,1.6vw,22px)}
+html[data-theme="dark"] .figure-cell{border-bottom-color:var(--rule)}
+html[data-theme="dark"] .cover__in{border-top-color:var(--rule)}
+html[data-theme="dark"] .cover{border-bottom-color:var(--rule)}
 
 /* theme change is a ground change, not a page change: colour only, no motion */
 body,.strip,.cover,.figure-cell,.pager,.foot,.field input,.field select,.field textarea,.chip,.spec__plate,.sheet__plate,.notice,.indexbtn,.themebtn{transition:background-color .28s ease,color .28s ease,border-color .28s ease}

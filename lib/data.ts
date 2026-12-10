@@ -65,7 +65,7 @@ function toLoan(d: Doc): Loan {
 const LOAN_LOOKUP = [
   { $lookup: { from: "objects", localField: "objectId", foreignField: "_id", as: "_obj" } },
   { $lookup: { from: "partners", localField: "partnerId", foreignField: "_id", as: "_par" } },
-  { $lookup: { from: "exhibitions", localField: "exhibitionId", foreignField: "_ex", as: "_exh" } },
+  { $lookup: { from: "exhibitions", localField: "exhibitionId", foreignField: "_id", as: "_exh" } },
   {
     $addFields: {
       objectRef: { $ifNull: [{ $first: "$_obj.ref" }, ""] },

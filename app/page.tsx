@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getDesk } from "@/lib/data";
 import { day, money, relDays, todayLine, window as win } from "@/lib/format";
-import { LOAN_STATUS_LABEL, OBJECT_STATUS_LABEL, loanTone, objectTone } from "@/lib/types";
+import { LOAN_STATUS_LABEL, OBJECT_STATUS_LABEL, loanTone } from "@/lib/types";
 import { Chip } from "@/components/ui";
 import { Count, Rise } from "@/components/motion";
 
@@ -117,7 +117,7 @@ export default async function DeskPage() {
                         </div>
                         <div style={{ textAlign: "right" }}>
                           <span className="small mono" style={{ display: "block" }}>{day(l.closesAt)}</span>
-                          <Chip tone={late ? "flag" : "plain"}>{late ? "Overdue" : LOAN_STATUS_LABEL[l.status]}</Chip>
+                          <Chip tone={late ? "overdue" : loanTone(l.status)}>{late ? "Overdue" : LOAN_STATUS_LABEL[l.status]}</Chip>
                         </div>
                       </Link>
                     </Rise>
@@ -161,7 +161,7 @@ export default async function DeskPage() {
                         <span className="count">{s.n}</span>
                         <span className="small">{OBJECT_STATUS_LABEL[s.status]}</span>
                       </span>
-                      <Chip tone={objectTone(s.status)}>{Math.round((s.n / total) * 100)}%</Chip>
+                      <Chip>{Math.round((s.n / total) * 100)}%</Chip>
                     </div>
                   </Rise>
                 ))}

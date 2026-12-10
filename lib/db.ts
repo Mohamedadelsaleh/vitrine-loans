@@ -1,23 +1,13 @@
 import { MongoClient, type Db } from "mongodb";
 
 /**
- * The connection string can carry its credentials, or they can arrive as
- * separate environment variables. Keeping the password in its own variable
- * means the URI itself is not a secret and can be edited without handling it.
+ * One source of truth: MONGODB_URI carries the whole connection string,
+ * credentials included. Nothing else can inject a user or password, so a
+ * stale secret in another variable can never silently override this one.
+ * The value is trimmed because a pasted string can arrive with trailing
+ * characters that the driver would read as part of the last option.
  */
-function connectionUri(): string | undefined {
-  const base = process.env.MONGODB_URI;
-  if (!base) return undefined;
-  const user = process.env.MONGODB_USER;
-  const pass = process.env.MONGODB_PASS;
-  if (!user || !pass) return base;
-  if (!/^mongodb(\+srv)?:\/\/[^@/]*@/.test(base)) {
-    return base.replace(/^(mongodb(\+srv)?:\/\/)/, `$1${encodeURIComponent(user)}:${encodeURIComponent(pass)}@`);
-  }
-  return base;
-}
-
-const uri = connectionUri();
+const uri = process.env.MONGODB_URI?.trim();
 const dbName = process.env.MONGODB_DB || "vitrine";
 
 let cached: { client: MongoClient; db: Db } | null = null;

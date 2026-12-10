@@ -123,10 +123,10 @@ export default async function LoansPage({
         </div>
 
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 22 }}>
-          <Chip tone="plain">Requested</Chip>
-          <Chip tone="flag">Approved</Chip>
-          <Chip tone="cobalt">In transit / on view</Chip>
-          <Chip tone="ink">Overdue</Chip>
+          <Chip tone="requested">Requested</Chip>
+          <Chip tone="approved">Approved</Chip>
+          <Chip tone="transit">In transit / on view</Chip>
+          <Chip tone="overdue">Overdue</Chip>
         </div>
       </section>
     </div>

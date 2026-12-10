@@ -36,7 +36,7 @@ export default async function DeskPage() {
             <Link href="/request" className="btn btn--bone">
               Log a request
             </Link>
-            <Link href="/loans" className="btn" style={{ background: "transparent", borderColor: "rgba(247,243,234,.55)" }}>
+            <Link href="/loans" className="btn btn--ghost">
               Read the register
             </Link>
           </div>

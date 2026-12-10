@@ -34,20 +34,33 @@ export const LOAN_STATUS_LABEL: Record<LoanStatus, string> = {
   returned: "Returned",
 };
 
-export type ChipTone = "ink" | "cobalt" | "flag" | "ok" | "plain";
+export type ChipTone =
+  | "ink"
+  | "plain"
+  | "requested"
+  | "approved"
+  | "transit"
+  | "onview"
+  | "overdue"
+  | "returned";
 
+// Object states are not loan states, so they stay neutral. The two that are
+// literally loan states (on loan, in transit) keep the transit hue, because
+// there it means the same thing it means in the register.
 export function objectTone(s: ObjectStatus): ChipTone {
-  if (s === "on_loan" || s === "in_transit") return "cobalt";
+  if (s === "on_loan" || s === "in_transit") return "transit";
   if (s === "committed") return "ink";
-  if (s === "conservation") return "flag";
   return "plain";
 }
 
+// One hue, one meaning: the chip tone is the state name and the colour is the
+// same token the register bars and the state legend use.
 export function loanTone(s: LoanStatus): ChipTone {
-  if (s === "requested") return "ink";
-  if (s === "approved" || s === "in_transit" || s === "on_view") return "cobalt";
-  if (s === "returned") return "ok";
-  if (s === "declined" || s === "cancelled") return "flag";
+  if (s === "requested") return "requested";
+  if (s === "approved") return "approved";
+  if (s === "in_transit") return "transit";
+  if (s === "on_view") return "onview";
+  if (s === "returned" || s === "declined" || s === "cancelled") return "returned";
   return "plain";
 }
 

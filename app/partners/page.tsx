@@ -1,61 +1,55 @@
-import Link from "next/link";
 import { listPartners } from "@/lib/data";
-import { SectionHead } from "@/components/ui";
-import { Reveal } from "@/components/motion";
+import { Rise } from "@/components/motion";
 
 export const dynamic = "force-dynamic";
 
 export default async function PartnersPage() {
   const rows = await listPartners();
-  const totalLoans = rows.reduce((a, r) => a + r.loans, 0);
+  const open = rows.reduce((n, r) => n + r.open, 0);
+  const loans = rows.reduce((n, r) => n + r.loans, 0);
 
   return (
-    <div className="shell">
-      <section className="section" style={{ paddingTop: 40 }}>
-        <Reveal>
-          <div className="between">
-            <span className="label">05 — Partners</span>
-            <span className="label">{totalLoans} loans on record</span>
+    <div className="wrap">
+      <section className="section" style={{ paddingTop: "clamp(24px,4vw,44px)" }}>
+        <Rise>
+          <div style={{ display: "grid", gridTemplateColumns: "1.1fr .9fr", gap: "clamp(20px,4vw,60px)", alignItems: "end" }}>
+            <div>
+              <span className="label">Institutions</span>
+              <h1 className="title" style={{ marginTop: 12 }}>
+                The people who
+                <br />
+                borrow from us.
+              </h1>
+            </div>
+            <div>
+              <p className="body">
+                {rows.length} institutions on the register, {loans} loans between them, {open} open right now. Each
+                entry carries its registrar and the year the relationship began.
+              </p>
+            </div>
           </div>
-          <div className="split" style={{ paddingTop: 18, paddingBottom: 26 }}>
-            <h1 className="h1">Institutions we lend to</h1>
-            <p className="body" style={{ paddingTop: 6 }}>
-              Every borrower is a record, not a name typed into a form. The register counts what each institution
-              has borrowed, what it still holds, and what it has returned.
-            </p>
-          </div>
-        </Reveal>
-      </section>
+        </Rise>
 
-      <section className="section section--tight">
-        <SectionHead n="05.1" title="Register" aside={`${rows.length} institutions`} />
-        <div className="rows">
+        <div className="directory" style={{ marginTop: 30 }}>
           {rows.map((r, i) => (
-            <Reveal key={r.partner.id} delay={Math.min(i * 0.03, 0.25)}>
-              <Link href={`/loans?status=all`} className="row row--partner row--link">
+            <Rise key={r.partner.id} delay={Math.min(i * 0.03, 0.25)}>
+              <div className="dir">
                 <div>
-                  <span className="row__title">{r.partner.name}</span>
-                  <div className="row__meta">
-                    {r.partner.contact} · partner since {r.partner.since}
-                  </div>
-                </div>
-                <div className="c-city">
-                  <span className="small">
-                    {r.partner.city}, {r.partner.country}
+                  <span className="dir__name">{r.partner.name}</span>
+                  <span className="dir__where">
+                    {r.partner.city}, {r.partner.country} · {r.partner.kind} · since {r.partner.since}
                   </span>
-                  <div className="row__meta">{r.partner.kind}</div>
+                  <span className="small" style={{ display: "block", marginTop: 6 }}>{r.partner.contact}</span>
                 </div>
-                <div>
-                  <span className="small mono">{r.loans} loans</span>
+                <div className="dir__counts">
+                  <b>{r.open}</b>
+                  open
+                  <span className="small" style={{ display: "block", fontSize: 10 }}>
+                    {r.loans} total · {r.returned} returned
+                  </span>
                 </div>
-                <div className="c-loans">
-                  <span className="small mono">{r.open} open</span>
-                </div>
-                <div className="row__right c-status">
-                  <span className="small mono">{r.returned} back</span>
-                </div>
-              </Link>
-            </Reveal>
+              </div>
+            </Rise>
           ))}
         </div>
       </section>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { ThemeToggle } from "@/components/theme";
 
 export const SECTIONS = [
   { href: "/", label: "The desk", note: "What is out of the building and what needs a decision today" },
@@ -47,6 +48,7 @@ export function Strip() {
           </Link>
           <div className="strip__tools">
             <span className="strip__section">{current.label}</span>
+            <ThemeToggle />
             <button className="indexbtn" onClick={() => setOpen(true)} aria-expanded={open}>
               <i aria-hidden />
               Index

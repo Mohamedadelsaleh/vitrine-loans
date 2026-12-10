@@ -40,10 +40,10 @@ export default async function LoanPage({
           </div>
         </Rise>
 
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.05fr) minmax(0,.95fr)", gap: "clamp(22px,4vw,56px)", marginTop: 22, alignItems: "start" }}>
+        <div className="record">
           <div>
             <Rise delay={0.04}>
-              <div style={{ display: "flex", gap: 18, alignItems: "flex-start" }}>
+              <div className="record__head">
                 {o && <Plate seed={o.seed} title={o.title} className="spec__plate" />}
                 <div>
                   <h1 className="mid" style={{ fontSize: "clamp(24px,3.2vw,38px)" }}>{o ? o.title : l.objectTitle}</h1>
@@ -52,7 +52,7 @@ export default async function LoanPage({
                   </p>
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
                     <Chip tone={loanTone(l.status)}>{LOAN_STATUS_LABEL[l.status]}</Chip>
-                    {late && <Chip tone="flag">Overdue</Chip>}
+                    {late && <Chip tone="overdue">Overdue</Chip>}
                     {o && <Chip tone={objectTone(o.status)}>{OBJECT_STATUS_LABEL[o.status]}</Chip>}
                   </div>
                   {(sp.created || sp.moved) && (
@@ -67,7 +67,7 @@ export default async function LoanPage({
             <Rise delay={0.1}>
               <div className="marg" style={{ marginTop: 26 }}>
                 <span className="label label--ink">The loan</span>
-                <dl style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: "10px 16px", marginTop: 10 }}>
+                <dl className="loandl">
                   <dt className="label">Window</dt>
                   <dd className="small mono">{win(l.opensAt, l.closesAt)} · {relDays(l.opensAt)}</dd>
                   <dt className="label">Institution</dt>
@@ -124,7 +124,7 @@ export default async function LoanPage({
                       </form>
                       <form action={cancelLoan}>
                         <input type="hidden" name="loanId" value={l.id} />
-                        <button className="btn btn--flag" type="submit">Cancel loan</button>
+                        <button className="btn btn--ghost" type="submit">Cancel loan</button>
                       </form>
                     </>
                   )}
